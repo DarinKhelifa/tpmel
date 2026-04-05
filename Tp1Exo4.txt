@@ -11,18 +11,18 @@ class ThreadSum extends Thread {
 
     @Override
     public void run() {
-        result = a + b;
-        System.out.println("Sum (a + b) = " + result);
+        r= a + b;
+        System.out.println("Sum (a + b) = " + r);
     }
 
     public double getResult() {
-        return result;
+        return r;
     }
 }
 
 class ThreadProduct implements Runnable {
     private double c, d;
-    private double result;
+    private double r;
 
     public ThreadProduct(double c, double d) {
         this.c = c;
@@ -32,11 +32,11 @@ class ThreadProduct implements Runnable {
     @Override
     public void run() {
         result = c * d;
-        System.out.println("Product (c * d) = " + result);
+        System.out.println("Product (c * d) = " + r);
     }
 
     public double getResult() {
-        return result;
+        return r;
     }
 }
 
@@ -66,8 +66,8 @@ public class Tp1Exo4 {
      // Calcul du résultat final
      double sum = threadSum.getResult();
      double product = productRunnable.getResult();
-     double result = sum / product;
+     double r = sum / product;
 
-     System.out.println("Final Result = " + result);
+     System.out.println("Final Result = " + r);
  }
 }
