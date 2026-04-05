@@ -1,0 +1,73 @@
+package LAB1;
+
+class ThreadSum extends Thread {
+    private double a, b;
+    private double result;
+
+    public ThreadSum(double a, double b) {
+        this.a = a;
+        this.b = b;
+    }
+
+    @Override
+    public void run() {
+        result = a + b;
+        System.out.println("Sum (a + b) = " + result);
+    }
+
+    public double getResult() {
+        return result;
+    }
+}
+
+class ThreadProduct implements Runnable {
+    private double c, d;
+    private double result;
+
+    public ThreadProduct(double c, double d) {
+        this.c = c;
+        this.d = d;
+    }
+
+    @Override
+    public void run() {
+        result = c * d;
+        System.out.println("Product (c * d) = " + result);
+    }
+
+    public double getResult() {
+        return result;
+    }
+}
+
+public class Tp1Exo4 {
+ public static void main(String[] args) {
+     double a = 10, b = 5, c = 2, d = 3;
+
+     // Création du premier thread (extends Thread)
+     ThreadSum threadSum = new ThreadSum(a, b);
+
+     // Création du deuxième thread (implements Runnable)
+     ThreadProduct productRunnable = new ThreadProduct(c, d);
+     Thread th2 = new Thread(productRunnable);
+
+     // Lancement des deux threads
+     threadSum.start();
+     th2.start();
+
+     // Attente de la fin des threads
+     try {
+         threadSum.join();
+         th2.join();
+     } catch (InterruptedException e) {
+         e.printStackTrace();
+     }
+
+     // Calcul du résultat final
+     double sum = threadSum.getResult();
+     double product = productRunnable.getResult();
+     double result = sum / product;
+
+     System.out.println("Final Result = " + result);
+ }
+}
